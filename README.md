@@ -1,133 +1,134 @@
 # Airbnb Clone Project
 
-## Project Description
-This project is a full-stack clone of the popular accommodation booking platform **Airbnb**.  
-The goal is to build a functional web application that allows users to browse property listings, view detailed property information, and complete bookings.  
+## 🏠 About the Project
 
-The project will cover frontend development, backend APIs, database design, and deployment.
+The **Airbnb Clone Project** is a comprehensive full-stack application that replicates the core functionalities of Airbnb — a global booking and property rental platform.
+This project focuses on **backend architecture, API development, database design, and security**, simulating a real-world collaborative development environment.
+It enables learners to understand **complex system design, scalable architecture**, and **team-based workflows** while applying modern software development best practices.
 
----
+### 🎯 Project Goals
 
-## Learning Objectives
-By completing this project, you will:
-
-- Learn to implement responsive UI/UX designs  
-- Understand how to structure a complex web application  
-- Practice working in a team with defined roles  
-- Develop skills in component-based frontend architecture  
-- Learn best practices for web application development  
+* Build a scalable, secure, and maintainable backend system.
+* Apply real-world team collaboration using GitHub.
+* Learn integration of technologies like **Django**, **MySQL**, and **GraphQL**.
+* Implement **CI/CD pipelines** for efficient and automated deployment.
+* Practice end-to-end project documentation and planning.
 
 ---
 
-## Tech Stack
-- **Frontend:** HTML, CSS, JavaScript (React or similar framework)  
-- **Version Control:** Git and GitHub  
-- **Design Tools:** Figma for UI/UX design  
+## 👥 Team Roles
+
+Each role in the project contributes uniquely to ensure smooth collaboration and delivery.
+
+| Role                               | Responsibilities                                                                                                                         |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Backend Developer**              | Designs and implements RESTful/GraphQL APIs, manages authentication, and integrates database models with the backend framework (Django). |
+| **Frontend Developer**             | Builds responsive UI interfaces for users, consumes backend APIs, and ensures smooth user experience and interaction.                    |
+| **Database Administrator (DBA)**   | Designs, optimizes, and maintains the relational database schema, ensuring data integrity, indexing, and performance tuning.             |
+| **DevOps Engineer**                | Sets up and manages CI/CD pipelines, automates deployments, and maintains Docker containers and production environments.                 |
+| **Project Manager / Scrum Master** | Coordinates tasks, manages timelines, and ensures effective communication and alignment across the team.                                 |
+| **QA Engineer**                    | Develops and executes test plans, performs integration and API testing, and ensures product quality before release.                      |
 
 ---
 
-## Requirements
-### Project Initialization
-- Set up GitHub repository with proper documentation  
-- Include comprehensive README with project overview  
+## 🧰 Technology Stack
 
-### UI/UX Design Planning
-- Document design goals and key features  
-- Create page descriptions for main views  
-- Analyze Figma design specifications  
-- Identify color schemes and typography  
-
-### Roles and Responsibilities
-- Define team structure and responsibilities  
-- Document each role’s contribution to the project  
-
-### UI Component Patterns
-- Plan reusable UI components  
-- Document component architecture  
+| Technology                | Purpose in Project                                                                           |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| **Django**                | Backend web framework for building secure and scalable APIs.                                 |
+| **MySQL**                 | Relational database used for storing user, property, booking, and payment data.              |
+| **GraphQL**               | API query language enabling efficient and flexible data fetching for the frontend.           |
+| **Docker**                | Used to containerize the application for consistent development and deployment environments. |
+| **GitHub Actions**        | Automates CI/CD workflows for testing, building, and deploying the application.              |
+| **NGINX / Gunicorn**      | Serves as the web server and application server for deployment.                              |
+| **JWT (JSON Web Tokens)** | Provides secure user authentication and session management.                                  |
 
 ---
 
-## UI/UX Design Planning
+## 🗃️ Database Design
 
-### Design Goals
-- Create intuitive booking flow  
-- Maintain visual consistency  
-- Ensure fast loading times  
-- Prioritize mobile responsiveness  
+The Airbnb Clone relies on a relational database structure with well-defined entities and relationships.
 
-### Key Features
-- Property search and filtering  
-- Detailed property viewing  
-- Secure checkout process  
-- User authentication  
+| Entity       | Key Fields                                                         | Relationships                                                                         |
+| ------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| **User**     | `id`, `username`, `email`, `password_hash`, `role`                 | A user can own multiple properties and make multiple bookings.                        |
+| **Property** | `id`, `title`, `description`, `price_per_night`, `owner_id`        | Each property belongs to one user (owner) and can have multiple bookings and reviews. |
+| **Booking**  | `id`, `user_id`, `property_id`, `check_in`, `check_out`, `status`  | A booking belongs to a user and a property.                                           |
+| **Review**   | `id`, `user_id`, `property_id`, `rating`, `comment`, `created_at`  | Each review is linked to a user and a property.                                       |
+| **Payment**  | `id`, `booking_id`, `amount`, `payment_status`, `transaction_date` | Each payment is tied to one booking.                                                  |
 
-### Primary Pages
-| Page                  | Description                                                   |
-|-----------------------|---------------------------------------------------------------|
-| **Property Listing View** | Grid display of available properties with filters            |
-| **Listing Detailed View** | Complete property details with images and booking form       |
-| **Simple Checkout View**  | Streamlined payment and booking confirmation                 |
+**Entity Relationships**
 
-### Importance of User-Friendly Design
-A well-designed booking system reduces friction in the user journey, increases conversion rates, and improves customer satisfaction.  
-Clear navigation, intuitive interfaces, and responsive design are critical for success.
+* One **User** → Many **Properties**
+* One **Property** → Many **Bookings**
+* One **Booking** → One **Payment**
+* One **Property** → Many **Reviews**
 
 ---
 
-## Figma Design Specifications
+## ⚙️ Feature Breakdown
 
-### Color Styles
-- **Primary:** #FF5A5F  
-- **Secondary:** #008489  
-- **Background:** #FFFFFF  
-- **Text:** #222222  
-- **Secondary Text:** #717171  
-
-### Typography
-- **Primary Font:** Circular, Medium (500), 16px  
-- **Headings:** Circular, Bold (700), 24px–32px  
-- **Secondary Text:** Circular, Book (400), 14px  
-
-### Importance of Identifying Design Properties
-Identifying design properties such as colors and typography ensures **consistency, accessibility, and scalability** across the entire project.  
-It allows the development team to build reusable components that align with the design system, maintaining a seamless user experience.
+| Feature                 | Description                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------------------- |
+| **User Management**     | Enables user registration, login, authentication, and profile management.                               |
+| **Property Management** | Allows hosts to add, edit, and delete property listings with detailed descriptions, prices, and images. |
+| **Booking System**      | Users can search, view availability, and make bookings for listed properties.                           |
+| **Review System**       | Users can leave reviews and ratings for properties they’ve booked, improving credibility and feedback.  |
+| **Payment Integration** | Secure payment processing for property bookings, ensuring seamless transactions.                        |
+| **Search & Filter**     | Enables users to filter listings by location, price range, and amenities.                               |
+| **Admin Dashboard**     | Provides administrative control for monitoring users, properties, and transactions.                     |
 
 ---
 
-## Project Roles and Responsibilities
+## 🔒 API Security
 
-| Role                | Responsibilities |
-|---------------------|------------------|
-| **Project Manager** | Oversees timeline, coordinates team, manages deliverables |
-| **Frontend Developers** | Implements UI components, ensures responsive design |
-| **Backend Developers** | Builds APIs, manages database, implements business logic |
-| **Designers** | Creates mockups, maintains design system, ensures UX quality |
-| **QA/Testers** | Writes test cases, performs testing, reports bugs |
-| **DevOps Engineers** | Manages deployment, CI/CD pipeline, server infrastructure |
-| **Product Owner** | Defines requirements, prioritizes features, represents stakeholders |
-| **Scrum Master** | Facilitates agile processes, removes blockers, organizes meetings |
+Security is critical for protecting user data, financial information, and platform integrity.
+
+| Security Measure                    | Purpose                                                               |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| **Authentication (JWT)**            | Ensures only registered users can access restricted endpoints.        |
+| **Authorization**                   | Enforces role-based access control (e.g., host vs. guest privileges). |
+| **Input Validation & Sanitization** | Prevents injection attacks (SQL injection, XSS).                      |
+| **HTTPS / SSL Encryption**          | Secures all data in transit between client and server.                |
+| **Rate Limiting**                   | Prevents brute-force or denial-of-service attacks.                    |
+| **Data Encryption**                 | Protects sensitive information such as passwords and payment data.    |
+
+**Why Security Matters**
+
+* Protects **user privacy and trust**.
+* Prevents **unauthorized data access**.
+* Secures **financial transactions** and sensitive credentials.
+* Ensures **regulatory compliance** and system integrity.
 
 ---
 
-## UI Component Patterns
+## 🚀 CI/CD Pipeline
 
-### Planned Components
-#### **Navbar**
-- Logo  
-- Search bar  
-- User navigation  
-- Responsive menu  
+**Continuous Integration (CI)** and **Continuous Deployment (CD)** ensure that changes are tested and deployed automatically, reducing manual errors and improving development speed.
 
-#### **Property Card**
-- Property image  
-- Basic details (price, location, rating)  
-- Favorite button  
-- Responsive layout  
+### 📦 What It Is
 
-#### **Footer**
-- Site links  
-- Company information  
-- Social media links  
-- Copyright information  
+* **CI (Continuous Integration):** Automatically builds and tests code whenever changes are pushed to GitHub.
+* **CD (Continuous Deployment):** Automatically deploys tested code to production or staging environments.
 
-All components will be designed for **reusability and consistency** across the application.
+### 🧩 Tools Used
+
+* **GitHub Actions**: Automates testing, linting, and deployment pipelines.
+* **Docker**: Standardizes environments for developers and servers.
+* **NGINX / Gunicorn**: Handles serving of the application and load balancing.
+
+### ⚙️ Workflow Example
+
+1. Developer pushes code to GitHub.
+2. GitHub Actions runs unit tests and static analysis.
+3. Docker builds containers for the backend and database.
+4. If all checks pass, the app is deployed automatically to the staging or production environment.
+
+---
+
+### 📘 Author
+
+**Eugene Oyier**
+Full-stack Developer | Android Engineer | MLSA
+📍 [Daystar University](https://www.daystar.ac.ke)
+💼 [GitHub Profile](https://github.com/eugeneoyier)
